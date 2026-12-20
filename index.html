@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Улыбашка — боты, плагины и сайты</title>
+<meta name="description" content="Я Улыбашка. Пишу Telegram-ботов на Python (aiogram), плагины и моды для Minecraft (Paper, Fabric) и небольшие сайты. Сайты от 1300 ₽, боты от 1500 ₽, плагины от 2000 ₽.">
+<meta name="theme-color" content="#1f1c19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Улыбашка — боты, плагины и сайты">
+<meta property="og:description" content="Telegram-боты на Python, плагины и моды для Minecraft, небольшие сайты. Пишу сам, отвечаю в Telegram.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png?v=2">
+<link rel="preload" href="icons/nunito-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="icons/comfortaa-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/fx2.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+(function(){var r=document.documentElement;try{
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen=false;try{seen=sessionStorage.getItem('ul_intro')==='1';sessionStorage.setItem('ul_intro','1');}catch(e){}
+  if(!reduce&&!seen&&!location.hash){r.classList.add('intro-on');setTimeout(function(){r.classList.remove('intro-on');},9000);}
+}catch(e){}})();
+</script>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-vignette"></div>
+  <button class="intro-skip" id="introSkip" type="button">Пропустить</button>
+</div>
+<a class="skip-link" href="#main">К содержимому</a>
+
+<header id="top">
+  <div class="header-in">
+    <a class="logo" href="#top">Улыбашка</a>
+    <nav id="nav" aria-label="Разделы сайта">
+      <ul>
+        <li><a href="#services">Что делаю</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#review">Отзывы</a></li>
+        <li class="nav-cta-li"><a href="#order">Заказать проект</a></li>
+      </ul>
+    </nav>
+    <a class="nav-btn" href="#order">Заказать проект</a>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <h1>Привет, я Улыбашка</h1>
+        <p class="hero-text">
+          Делаю Telegram-ботов на Python (aiogram), плагины под Paper и моды под Fabric
+          на Java и Kotlin, и небольшие сайты — визитки и лендинги.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/ylubawka" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="btn btn-outline" href="#order">Оставить заявку</a>
+        </div>
+      </div>
+
+      <div class="reveal skin-col" style="--d:.15s">
+        <div class="skin-stage" id="skinStage">
+          <div class="skin-glow"></div>
+          <canvas id="skinCanvas" aria-label="Мой скин из Minecraft, смотрит за курсором"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <h2>Что делаю</h2>
+      <p class="section-intro">
+        Три направления, цены ниже — стартовые. Точную сумму называю после короткого
+        обсуждения задачи: она зависит от объёма.
+      </p>
+
+      <div class="service reveal">
+        <div>
+          <h3>Сайты</h3>
+          <p>
+            Небольшие сайты и лендинги: главная страница, услуги, цены, форма заявки.
+            Пишу на чистом HTML, CSS и JS, без конструкторов — страница быстро грузится
+            и легко правится. Адаптив под телефон и выкладку на хостинг делаю сразу.
+          </p>
+        </div>
+        <div class="service-side">
+          <p class="price">от 1500 ₽</p>
+          <a class="order-link" href="#order" data-type="Сайт / лендинг">Заказать сайт</a>
+        </div>
+      </div>
+
+      <div class="service reveal">
+        <div>
+          <h3>Telegram-боты</h3>
+          <p>
+            Боты на Python с aiogram: запись к мастеру, приём заявок, магазины,
+            модерация чатов, парсеры. При необходимости подключаю Google Таблицы
+            и другие сервисы. Код отдаю вместе с инструкцией, как запустить.
+          </p>
+        </div>
+        <div class="service-side">
+          <p class="price">от 1000 ₽</p>
+          <a class="order-link" href="#order" data-type="Telegram-бот">Заказать бота</a>
+        </div>
+      </div>
+
+      <div class="service reveal">
+        <div>
+          <h3>Плагины и моды для Minecraft</h3>
+          <p>
+            Плагины под Paper и Spigot, моды под Fabric. Пишу на Java и Kotlin:
+            экономика, кланы, защита территории, мини-игры, кастомные предметы.
+            Могу доработать чужой проект, если есть исходники.
+          </p>
+        </div>
+        <div class="service-side">
+          <p class="price">от 2000 ₽</p>
+          <a class="order-link" href="#order" data-type="Плагин / мод Minecraft">Заказать плагин</a>
+        </div>
+      </div>
+
+      <div class="how reveal">
+        <div>
+          <h3>Как проходит работа</h3>
+          <p>
+            Сначала обсуждаем задачу в Telegram: что должно получиться, какие сроки,
+            какой бюджет. После этого называю точную цену и срок — в процессе они не меняются.
+          </p>
+        </div>
+        <div>
+          <h3>Оплата</h3>
+          <p>
+            Предоплата 50% — и я начинаю. Остаток 50% — когда проект готов и ты его проверил.
+            По ходу присылаю промежуточные версии, чтобы правки вносились сразу, а не в конце.
+          </p>
+        </div>
+        <div>
+          <h3>После сдачи</h3>
+          <p>
+            Отдаю готовый проект вместе с исходниками. Помогаю поставить его на сервер
+            или хостинг и разобраться, если что-то не запускается. Мелкие правки после
+            сдачи делаю бесплатно.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="wrap">
+      <h2>Проекты</h2>
+      <p class="section-intro">
+        Вещи, которые уже сделал. Код и страницы лежат по ссылкам —
+        можно открыть и посмотреть.
+      </p>
+
+      <article class="project reveal">
+        <div class="project-text">
+          <h3>Curse Timer</h3>
+          <p>
+            Мод для Minecraft под Fabric, написан на Kotlin: 40 проклятий и три уровня
+            сложности. Опубликован на Modrinth — там есть страница мода и скриншоты.
+          </p>
+          <a class="project-link" href="https://modrinth.com/mod/curse-timer" target="_blank" rel="noopener">Страница на Modrinth</a>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="code-box code-box-flat">
+<pre><span class="tk-k">fun</span> <span class="tk-f">applyRandomCurse</span>(player: ServerPlayer) {
+    <span class="tk-k">val</span> curse = curses.random()
+    curse.apply(player)
+    activeCurses[player] = curse
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-text">
+          <h3>Bear Classification Bot</h3>
+          <p>
+            Бот, который определяет вид медведя по фотографии. Внутри YOLOv3 и Keras:
+            модель находит медведя на снимке и выдаёт класс с вероятностью.
+          </p>
+          <a class="project-link" href="https://github.com/ylubawka/Bear-Classification-Bot" target="_blank" rel="noopener">Код на GitHub</a>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="ml-mock">
+            <div class="ml-bar"><i style="width:92%"></i></div>
+            <div class="ml-row"><span>Бурый медведь</span><b>92%</b></div>
+            <div class="ml-bar"><i style="width:5%"></i></div>
+            <div class="ml-row"><span>Белый медведь</span><b>5%</b></div>
+            <div class="ml-bar"><i style="width:3%"></i></div>
+            <div class="ml-row"><span>Прочее</span><b>3%</b></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-text">
+          <h3>Сайт Клоши</h3>
+          <p>
+            Сайт для скин-мейкера Клоши: 3D-превью скина прямо на главной, раздел с работами и цены.
+            Живёт на GitHub Pages.
+          </p>
+          <a class="project-link" href="https://ylubawka.github.io/closha/" target="_blank" rel="noopener">Открыть сайт</a>
+        </div>
+        <div class="visual">
+          <a class="shot" href="https://ylubawka.github.io/closha/" target="_blank" rel="noopener" aria-label="Открыть сайт Клоши">
+            <div class="shot-bar"><i></i><i></i><i></i><span>ylubawka.github.io/closha</span></div>
+            <img src="img/closha.jpg" alt="Главная страница сайта Клоши" loading="lazy" width="1200" height="578">
+          </a>
+        </div>
+      </article>
+
+      <p class="projects-more">
+        Остальное лежит на <a href="https://github.com/ylubawka" target="_blank" rel="noopener">GitHub</a>
+        и <a href="https://modrinth.com/user/ylubawka" target="_blank" rel="noopener">Modrinth</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="review" class="section">
+    <div class="wrap">
+      <h2>Отзывы</h2>
+      <div class="reviews">
+        <div class="reveal">
+          <blockquote class="review-quote">
+            <p>«Помог, объяснил и сделал практически всё за меня. Советую и не раз ещё обращусь к нему за помощью».</p>
+          </blockquote>
+          <p class="review-author">Заказчик из Telegram <span class="review-stars" aria-label="Оценка 5 из 5">★★★★★</span></p>
+        </div>
+        <div class="reveal">
+          <blockquote class="review-quote">
+            <p>«БЛИИИИН, ЭТО ПРОСТО АФИГЕННО!! Очень быстро сделал и с небольшими правками прям конфетка вышла, очень рад и благодарен 🫶»</p>
+          </blockquote>
+          <p class="review-author">Заказчик из Telegram <span class="review-stars" aria-label="Оценка 5 из 5">★★★★★</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="section">
+    <div class="wrap order-layout">
+      <div class="reveal">
+        <h2>Заказать проект</h2>
+        <p class="section-intro">
+          Расскажи в двух словах, что нужно. Дальше я задам уточняющие вопросы
+          в Telegram и назову цену и срок.
+        </p>
+        <p class="section-intro">
+          Если удобнее без формы — пиши напрямую:
+          <a class="inline-link" href="https://t.me/ylubawka" target="_blank" rel="noopener">@ylubawka</a>
+        </p>
+      </div>
+
+      <form class="order-form reveal" id="orderForm" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" required maxlength="100" autocomplete="given-name" placeholder="Как к тебе обращаться">
+          </div>
+          <div>
+            <label for="contact">Telegram или почта</label>
+            <input type="text" id="contact" name="contact" required maxlength="100" autocomplete="off" placeholder="@username">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="type">Тип проекта</label>
+            <select id="type" name="type">
+              <option>Плагин / мод Minecraft</option>
+              <option>Telegram-бот</option>
+              <option>Сайт / лендинг</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div>
+            <label for="budget">Примерный бюджет</label>
+            <input type="text" id="budget" name="budget" maxlength="60" autocomplete="off" placeholder="например, 2000 ₽">
+          </div>
+        </div>
+        <div>
+          <label for="desc">Что нужно сделать</label>
+          <textarea id="desc" name="desc" required maxlength="2000" placeholder="Опиши задачу, сроки и важные детали"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Не заполняй это поле</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Улыбашка</div>
+      <p>Боты, плагины, моды и сайты. Пишу сам, отвечаю сам.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Навигация">
+      <a href="#services">Что делаю</a>
+      <a href="#projects">Проекты</a>
+      <a href="#review">Отзывы</a>
+      <a href="#order">Заказать</a>
+    </nav>
+    <div class="footer-contacts">
+      <a href="https://t.me/ylubawka" target="_blank" rel="noopener">Telegram @ylubawka</a>
+      <a href="https://t.me/ylubawkaa" target="_blank" rel="noopener">Канал @ylubawkaa</a>
+      <a href="https://github.com/ylubawka" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://modrinth.com/user/ylubawka" target="_blank" rel="noopener">Modrinth</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    Улыбашка · <a href="https://t.me/ylubawka" target="_blank" rel="noopener">@ylubawka</a>
+  </div>
+</footer>
+
+<script src="js/ul3d.js" defer></script>
+<script src="js/start.js" defer></script>
+<script src="js/fx.js" defer></script>
+<script src="js/fx2.js" defer></script>
+<script src="js/pacman.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  var header = document.querySelector('header');
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target) && !burger.contains(e.target)) setMenu(false);
+  });
+
+  window.addEventListener('scroll', function () {
+    header.classList.toggle('scrolled', window.scrollY > 16);
+  }, { passive: true });
+
+  /* появление блоков при прокрутке: летят на своё место с разных сторон */
+  var sel = '.hero-grid > div, .section h2, .section-intro, .service, .how > div, .project-text, .project .visual, .review-quote, .review-author, .order-layout > div, .form-row, .form-grid > *, .projects-more, .footer-inner > *, .footer-copy';
+  var revealEls = [];
+  document.querySelectorAll(sel).forEach(function (el, i) {
+    if (el.classList.contains('reveal')) { revealEls.push(el); return; }
+    el.classList.add('reveal');
+    revealEls.push(el);
+  });
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    if (el.className.indexOf('fx-') !== -1) return;
+    var p = el.parentNode, idx = Array.prototype.indexOf.call(p.children, el);
+    var kind = el.matches('h2, .section-intro') ? 'fx-l' : el.matches('.project-text') ? 'fx-l' : el.matches('.project .visual') ? 'fx-r' : el.matches('.service') ? (idx % 2 ? 'fx-r' : 'fx-l') : el.matches('.how > div, .review-quote') ? 'fx-z' : 'fx-u';
+    el.classList.add(kind);
+    el.style.setProperty('--d', (Math.min(idx, 4) * 0.09) + 's');
+  });
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var typeSelect = document.getElementById('type');
+  document.querySelectorAll('[data-type]').forEach(function (el) {
+    el.addEventListener('click', function () { typeSelect.value = el.getAttribute('data-type'); });
+  });
+
+  var ORDER_API_URL = 'https://ylubawka-store.vanya-and-tim2.workers.dev/api/order';
+  var FALLBACK = 'Напиши напрямую: @ylubawka';
+  var form = document.getElementById('orderForm');
+  var msgEl = document.getElementById('formMsg');
+
+  function showMsg(kind, text) {
+    msgEl.className = 'msg ' + kind;
+    msgEl.textContent = text;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var payload = {
+      name: form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      type: form.type.value,
+      budget: form.budget.value.trim(),
+      desc: form.desc.value.trim(),
+      website: form.website.value
+    };
+    if (!payload.name || !payload.contact || !payload.desc) {
+      showMsg('err', 'Заполни имя, контакт и описание задачи.');
+      return;
+    }
+    btn.disabled = true;
+    showMsg('pending', 'Отправляю…');
+    fetch(ORDER_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function (res) {
+      return res.json().then(function (data) {
+        if (res.ok && data.ok) {
+          showMsg('ok', 'Заявка отправлена. Напишу тебе в течение дня.');
+          form.reset();
+        } else {
+          showMsg('err', data.error || ('Не получилось. ' + FALLBACK));
+        }
+      });
+    })
+    .catch(function () {
+      showMsg('err', 'Сервер недоступен. ' + FALLBACK);
+    })
+    .finally(function () { btn.disabled = false; });
+  });
+}());
+</script>
+
+</body>
+</html>

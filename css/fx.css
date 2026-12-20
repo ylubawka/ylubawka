@@ -1,0 +1,189 @@
+.fx-progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#e8a33d,#f2b95e);transform:scaleX(0);transform-origin:left;z-index:900;pointer-events:none}
+.fx-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,section,footer,.fx-marquee{position:relative;z-index:1}
+.fx-w{display:inline-block;white-space:nowrap}
+.fx-ch{display:inline-block;animation:fxUp 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*35ms + .2s)}
+.fx-done .fx-ch{animation:none;transition:color 1.4s ease-out,transform 1.2s cubic-bezier(.2,.8,.2,1),text-shadow 1.4s ease-out}
+.fx-done .fx-ch.l0{color:var(--accent);transform:translateY(-.14em) scale(1.08);text-shadow:0 0 28px rgba(232,163,61,.6);transition:color .12s,transform .3s cubic-bezier(.3,1.6,.5,1),text-shadow .15s}
+.fx-done .fx-ch.l1{color:color-mix(in srgb,var(--accent) 33%,var(--text));transition:color .2s,transform .3s}
+@keyframes fxUp{from{opacity:0;transform:translateY(60%) rotate(8deg) scale(.7);filter:blur(8px)}}
+.fx-tilt{transition:transform .2s ease-out;will-change:transform}
+.btn,.nav-btn,.order-link,.project-link{transition:transform .55s cubic-bezier(.34,1.45,.5,1),background .2s,color .2s,box-shadow .3s}
+.btn:active,.nav-btn:active,.order-link:active,.project-link:active{filter:brightness(1.12)}
+.fx-click{animation:fxGlow .65s ease-out}
+@keyframes fxGlow{0%{box-shadow:0 0 0 0 rgba(232,163,61,.7),0 0 28px rgba(242,185,94,.9)}100%{box-shadow:0 0 0 20px rgba(232,163,61,0),0 0 0 rgba(242,185,94,0)}}
+.hero h1{text-shadow:0 0 40px rgba(232,163,61,.18)}
+.skin-glow{animation:fxPulse 4s ease-in-out infinite}
+@keyframes fxPulse{50%{opacity:.55;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.fx-ch,.skin-glow{animation:none}}
+
+.skin-stage{height:min(90vh,780px)}
+.skin-stage canvas{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,transparent 86%);mask-image:linear-gradient(to bottom,#000 0,#000 58%,transparent 86%)}
+@media(max-width:900px){.skin-stage{height:min(70vh,560px)}}
+
+/* ---------- вступление: сборка сайта в 3 кадра ---------- */
+html.intro-on .fx-ch{animation-play-state:paused}
+.fx-bg{transition:opacity 1.6s}html.intro-on .fx-bg{opacity:0}
+.intro.fxi{display:block;position:fixed;inset:0;z-index:300;cursor:default;opacity:1;background:#1d1915 radial-gradient(rgba(232,163,61,.16) 1px,transparent 1.5px) 0 0/28px 28px}
+.fxi svg{position:absolute;inset:0;width:100%;height:100%}
+.fxi .ln,.fxi .ol{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:fxDraw .8s cubic-bezier(.6,0,.2,1) forwards}
+.fxi .ln{stroke:rgba(232,163,61,.3);stroke-width:1}
+.fxi .ol{stroke:#e8a33d;stroke-width:1.5}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+.fxi .bk{fill:#2d2720;stroke:rgba(232,163,61,.55);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;animation:fxPlace .55s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes fxPlace{from{opacity:0;transform:translateY(-34px) scale(.75)}to{opacity:1;transform:none}}
+.fxi .dt{fill:#f2b95e;opacity:0;transform-box:fill-box;transform-origin:center;animation:fxPop .35s cubic-bezier(.3,1.8,.5,1) forwards}
+@keyframes fxPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.fxi .tx{fill:#e8a33d;font:600 11px 'Courier New',monospace;letter-spacing:.06em;opacity:0;animation:fxFade .3s ease forwards}
+@keyframes fxFade{to{opacity:1}}
+.fxi-flash{position:absolute;inset:0;background:rgba(242,185,94,.35);opacity:0;pointer-events:none}
+.fxi-flash.on{animation:fxFlash .35s ease-out}
+@keyframes fxFlash{from{opacity:1}to{opacity:0}}
+.fxi-tag{position:absolute;left:24px;bottom:22px;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.fxi-tag b{color:var(--accent);font-size:1.4rem;margin-right:6px}
+.fxi .tg{fill:rgba(232,163,61,.28);font:600 14px 'Courier New',monospace;opacity:0;animation:fxRise 2.2s ease-in forwards}
+@keyframes fxRise{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(-70vh)}}
+.fxi .cross{pointer-events:none;stroke:#f2b95e;stroke-width:1.5;fill:none;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.fxi .scan{fill:#f2b95e;opacity:0;filter:drop-shadow(0 0 10px #e8a33d);animation:fxScan .9s linear forwards}
+@keyframes fxScan{0%{opacity:1;transform:translateY(0)}100%{opacity:.1;transform:translateY(100vh)}}
+.fxi .db{fill:#f2b95e;opacity:0;animation:fxDeb .75s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fxDeb{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 90px)) rotate(200deg)}}
+.fxi-log{position:absolute;right:24px;bottom:22px;text-align:right;color:var(--accent);font-size:.75rem;line-height:1.7;opacity:.9}
+.fxi-log div{animation:fxFade .25s ease both}
+.fxi-curtain{position:fixed;inset:0;z-index:310;background:#e8a33d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;color:#1c1406;animation:fxCurtain 1.8s cubic-bezier(.75,0,.2,1) forwards}
+@keyframes fxCurtain{0%{clip-path:inset(0 100% 0 0)}33%{clip-path:inset(0 0 0 0)}50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+.fxi-word{display:flex;font-family:var(--font-brand);font-weight:700;font-size:clamp(3rem,13vw,9rem);line-height:1}
+.fxi-word span{display:inline-block;animation:fxUp .8s cubic-bezier(.16,1,.3,1) both}
+.fxi-sub{font-size:clamp(.8rem,2vw,1.1rem);letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+/* поэтапное появление страницы после сборки */
+@keyframes fxIn{from{opacity:0;transform:translateY(34px);filter:blur(6px)}}
+@keyframes fxDown{from{opacity:0;transform:translateY(-100%)}}
+@keyframes fxDrop{from{opacity:0;transform:translateY(-110px) scale(.7) rotate(-6deg);filter:blur(10px)}60%{transform:translateY(8px) scale(1.02)}}
+html.fx-build header .header-in{animation:fxDown .9s cubic-bezier(.16,1,.3,1) .1s both}
+html.fx-build .hero-grid>.reveal:not(.skin-col)>*{animation:fxIn .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k,0)*.11s + .35s)}
+html.fx-build .hero-grid>.reveal:not(.skin-col)>*:nth-child(2){--k:1}
+html.fx-build .hero-grid>.reveal:not(.skin-col)>*:nth-child(3){--k:3}
+html.fx-build .hero-grid>.reveal:not(.skin-col)>*:nth-child(4){--k:4}
+html.fx-build .hero-grid>.reveal:not(.skin-col)>*:nth-child(5){--k:5}
+html.fx-build .hero-grid>.reveal:not(.skin-col)>.hero h1,html.fx-build .hero h1{animation:none}
+html.fx-build .skin-col{animation:fxDrop 1.4s cubic-bezier(.16,1,.3,1) .55s both}
+@media(prefers-reduced-motion:reduce){html.fx-build *{animation:none!important}}
+
+/* кнопки: чуть круглее и мягкий блик сверху */
+.btn,.nav-btn{border-radius:14px;position:relative;overflow:hidden}
+.btn::after,.nav-btn::after{content:"";position:absolute;inset:0 0 52% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0));pointer-events:none}
+.btn-primary,.nav-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(232,163,61,.12)}
+.btn-outline{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-outline::after{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
+
+/* горизонтальная секция проектов (только десктоп) */
+@media(min-width:900px){
+  #projects.section{padding:0;position:relative}
+  .hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+  .hs-track{display:flex!important;align-items:center;gap:clamp(32px,5vw,72px);max-width:none!important;margin:0!important;padding:var(--header) 12vw 0 max(6vw,calc((100vw - 1080px)/2 + 24px))!important;width:max-content;will-change:transform}
+  .hs-intro{flex:none;width:min(440px,80vw)}
+  .hs-intro h2{font-size:clamp(2.4rem,5vw,4rem);line-height:1.05;margin-bottom:18px}
+  .hs-hint{display:block;margin-top:34px;color:var(--accent);letter-spacing:.04em}
+  .hs-hint b{display:inline-block;animation:hsArrow 1.4s ease-in-out infinite}
+  @keyframes hsArrow{50%{transform:translateX(10px)}}
+  .hs-track .project{flex:none;width:min(960px,80vw);padding:44px;border:1px solid var(--line2);border-radius:26px;background:linear-gradient(160deg,rgba(44,40,35,.9),rgba(31,28,25,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px rgba(0,0,0,.3);will-change:scale}
+  .hs-ui{position:absolute;left:6vw;right:6vw;bottom:4vh;display:flex;align-items:center;gap:16px;color:var(--muted)}
+  .hs-ui #hsNum{color:var(--accent)}
+  .hs-line{flex:1;height:2px;background:var(--line2);border-radius:2px;overflow:hidden}
+  .hs-line i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;box-shadow:0 0 10px var(--accent)}
+}
+
+/* вступление v3: слово из кубов, терминал, ударная волна, ирис */
+.fxi-boot{position:absolute;left:24px;top:24px;color:var(--accent);font-size:.78rem;line-height:1.7}
+.fxi-boot div{animation:fxFade .25s ease both}
+#fxiCv{position:absolute;inset:0;width:100%;height:100%}
+.fxi-sub2{position:absolute;left:0;right:0;text-align:center;color:var(--muted);letter-spacing:.3em;text-transform:uppercase;font-size:clamp(.7rem,1.6vw,1rem);opacity:0;transition:opacity .6s,letter-spacing .9s}
+.fxi-sub2.on{opacity:1;letter-spacing:.5em}
+.fxi-shock{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border:3px solid #f2b95e;border-radius:50%;box-shadow:0 0 40px rgba(232,163,61,.8),inset 0 0 40px rgba(232,163,61,.5);animation:fxShock .9s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none}
+@keyframes fxShock{to{transform:scale(60);opacity:0}}
+.fxi-iris{position:fixed;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #f2b95e;box-shadow:0 0 50px 8px rgba(232,163,61,.6);z-index:311;pointer-events:none}
+
+.fxi.glitch #fxiCv{filter:drop-shadow(8px 0 0 rgba(255,40,80,.7)) drop-shadow(-8px 0 0 rgba(40,210,255,.7))}
+
+/* вступление: смайл из блоков (плоский тёплый фон, без сеток и неона) */
+.intro.fxi{background:#1d1915}
+#fxiCv{position:absolute;inset:0;width:100%;height:100%}
+.fxi-wd{position:absolute;left:0;right:0;display:flex;justify-content:center;font-family:var(--font-brand);font-weight:700;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.1;color:var(--text);opacity:0}
+.fxi-wd.on{opacity:1}
+.fxi-wd span{display:inline-block;animation:fxUp .8s cubic-bezier(.16,1,.3,1) both;animation-play-state:paused}
+.fxi-wd.on span{animation-play-state:running}
+.fxi-sb{position:absolute;left:0;right:0;text-align:center;font-size:clamp(.95rem,2vw,1.2rem);color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.fxi-sb.on{opacity:1;transform:none}
+
+/* кино: полосы, зерно, виньетка, лучи света */
+.intro.fxi{overflow:hidden}
+.fxi::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.7) 100%)}
+.fxi-rays{position:absolute;inset:-25%;pointer-events:none;filter:blur(20px);opacity:.9;background:repeating-linear-gradient(104deg,transparent 0 9%,rgba(255,196,110,.055) 13%,transparent 19% 32%);animation:fxRays 7s linear infinite}
+@keyframes fxRays{to{transform:translateX(14%)}}
+.fxi-grain{position:absolute;inset:-50%;z-index:4;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");animation:fxGrain .5s steps(6) infinite}
+@keyframes fxGrain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(0,0)}}
+.fxi-bar{position:absolute;left:0;right:0;top:0;height:11vh;background:#000;z-index:5;transform:translateY(-100%);animation:fxBar 1s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.fxi-bar.b{top:auto;bottom:0;transform:translateY(100%)}
+@keyframes fxBar{to{transform:none}}
+.fxi-boot,.fxi-sub2,.fxi-log,.fxi-tag,.intro-skip{z-index:6}
+
+/* сборка настоящего сайта по каркасу */
+.intro.fxi{display:block!important}
+.fxi.build{background:transparent}
+.fx-hold .fx-ch{animation-play-state:paused}
+.fx-hold h1.fx-go .fx-ch{animation-play-state:running}
+@keyframes fxPopIn{from{opacity:0;transform:scale(.9) translateY(22px);filter:blur(8px)}60%{transform:scale(1.02)}}
+.fx-pop{animation:fxPopIn .8s cubic-bezier(.2,.9,.3,1.1) both}
+.fx-drop{animation:fxDrop 1.2s cubic-bezier(.16,1,.3,1) both}
+.fxi .bk{animation:fxPlace .5s cubic-bezier(.3,1.6,.5,1) forwards,fxGone .45s ease forwards}
+.fxi .tx{animation:fxFade .3s ease forwards,fxGone .4s ease forwards}
+@keyframes fxGone{to{opacity:0}}
+.fxi.out{transition:opacity .9s ease;opacity:0}
+.fxi.out .fxi-bar{animation:none;transition:transform .8s ease;transform:translateY(-100%)}
+.fxi.out .fxi-bar.b{transform:translateY(100%)}
+.fxi-launch{position:fixed;inset:0;z-index:320;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,225,170,.55),transparent 60%);animation:fxLaunch .8s ease-out forwards}
+@keyframes fxLaunch{from{opacity:1}to{opacity:0}}
+.fxi.build .fxi-bar{animation:none;transition:transform .7s ease;transform:translateY(-100%)}
+.fxi.build .fxi-bar.b{transform:translateY(100%)}
+
+
+/* детектор медведей (фото из бота) */
+.det-frame{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#111}
+.det-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.det-frame img.on{opacity:1}
+.det-box{position:absolute;border:2px solid #e8a33d;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.4);opacity:0;transform:scale(1.12);transition:opacity .25s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.det.on .det-box{opacity:1;transform:none}
+.det-chip{position:absolute;left:-2px;bottom:100%;margin-bottom:2px;background:#e8a33d;color:#1c1406;font:700 11px 'Courier New',monospace;padding:3px 7px;border-radius:3px;white-space:nowrap}
+.det-chip:empty{display:none}.det-box.in .det-chip{bottom:auto;top:0;margin:0;border-radius:0 0 3px 0}
+.det-scan{position:absolute;left:0;right:0;top:0;height:3px;background:#e8a33d;box-shadow:0 0 14px 2px #e8a33d;opacity:0}
+.det.scan .det-scan{animation:detScan .9s ease-in-out}@keyframes detScan{0%{opacity:.95;top:0}100%{opacity:0;top:100%}}
+.det-res{margin-top:12px;font-size:.88rem;color:var(--muted);line-height:1.45;min-height:2.9em}.det-res b{color:var(--text);font-weight:700}
+.det-rows{margin-top:10px}.det .ml-bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}.det .ml-row.top b{color:var(--accent)}
+/* Curse Timer: кадр из игры */
+.mc{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(1.5px 1.5px at 20% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 72% 14%,#fff,transparent),radial-gradient(1px 1px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 88% 36%,#fff,transparent),linear-gradient(#0a0f24,#2a3763 70%,#46598f)}
+.mc-boss{position:absolute;top:10px;left:50%;width:62%;transform:translateX(-50%);text-align:center;color:#fff;font:700 11px 'Courier New',monospace;text-shadow:1px 1px 0 #333}
+.mc-boss-bar{height:7px;margin-top:4px;background:#2a2230;border:1px solid #000;overflow:hidden}.mc-boss-bar i{display:block;height:100%;background:#b04ad6;transform-origin:left;box-shadow:inset 0 2px 0 rgba(255,255,255,.35);background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(0,0,0,.55) calc(10% - 1px) 10%)}
+.mc-title{position:absolute;left:0;right:0;top:34%;text-align:center;font:700 clamp(1.8rem,5.5vw,2.8rem)/1 var(--font-brand);color:#fff;text-shadow:3px 3px 0 #3b3b3b;min-height:1em}
+.mc-title span{display:inline-block}.mc-title.tick span{animation:mcTick .12s ease-out}@keyframes mcTick{from{transform:translateY(-.25em);opacity:.4}}
+.mc.land .mc-title{color:#ffd36b;animation:mcLand .5s cubic-bezier(.3,1.6,.5,1)}@keyframes mcLand{from{transform:scale(1.35)}}
+.mc-sub{position:absolute;left:0;right:0;top:62%;text-align:center;font:700 12px 'Courier New',monospace;color:#e8e8e8;text-shadow:1px 1px 0 #333}
+.mc-fw{position:absolute;left:50%;top:42%;width:0;height:0}.mc-fw i{position:absolute;width:5px;height:5px;animation:mcFw 1s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes mcFw{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),calc(var(--dy) + 30px));opacity:0}}
+.mc-chat{position:absolute;left:8px;bottom:36px;padding:3px 6px;background:rgba(0,0,0,.5);color:#fff;font:11px 'Courier New',monospace}
+.mc-ground{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#5fa83a 0 12%,#7a5230 12%);background-image:linear-gradient(#5fa83a 0 12%,transparent 12%),repeating-linear-gradient(90deg,#7a5230 0 14px,#6d4829 14px 28px)}
+.mc-hotbar{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:2px;padding:2px;background:rgba(40,40,40,.75);border:2px solid #111}
+.mc-hotbar i{width:18px;height:18px;background:rgba(110,110,110,.45);border:1px solid #555}.mc-hotbar i:first-child{border-color:#fff}
+/* карточка сайта Клоши */
+.shot{display:block;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0b2a1c;text-decoration:none}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1b1815;border-bottom:1px solid var(--line2)}
+.shot-bar i{width:9px;height:9px;border-radius:50%;background:#4a433b}.shot-bar span{margin-left:8px;flex:1;padding:3px 10px;border-radius:6px;background:#2a2622;color:var(--muted);font-size:.72rem}
+.shot img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.shot:hover img{transform:scale(1.04)}
+.shot{overflow:hidden}
+/* мелочи: пропуск вступления заметнее, текст услуг светлее, плашка успеха */
+.intro-skip{background:rgba(232,163,61,.14)!important;border-color:var(--accent)!important;color:var(--text)!important;padding:12px 20px!important;font-size:.95rem!important}
+.service p{color:#e2dccf}
+.msg.ok{padding:12px 14px;border:1px solid rgba(80,200,125,.4);border-radius:10px;background:rgba(80,200,125,.12);animation:msgOk .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes msgOk{from{opacity:0;transform:translateY(12px)}}
+/* виджеты в карточках проектов занимают всю колонку */
+.project .visual{padding:14px}
+.project .visual>*{flex:1 1 100%;min-width:0}
+@media(min-width:900px){.hs-track .project{grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:20px 34px;width:min(1020px,84vw)}}
